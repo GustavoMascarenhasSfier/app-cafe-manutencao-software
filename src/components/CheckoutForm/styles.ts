@@ -36,7 +36,7 @@ export const TitleLocal = styled("div", {
   },
 
   h1: {
-    fontSize: "1.5rem",
+    fontSize: "1rem",
     fontWeight: "bold",
     color: "$brown900",
   },
@@ -50,7 +50,7 @@ export const TitleLocal = styled("div", {
     textAlign: "center",
 
     svg: {
-      marginTop: "-3.5rem",
+      marginTop: "5px",
     },
   },
 });
@@ -72,14 +72,11 @@ export const InputLocal = styled("div", {
     border: "1px solid $bege200",
     backgroundColor: "$bege150",
     color: "$brown500",
+    boxSizing: "border-box", 
   },
 
   "@md": {
-    display: "flex",
-    flexDirection: "column",
-    textAlign: "center",
-    alignItems: "center",
-    justifyContent: "center",
+     display: "block", 
   },
 
   "@sm": {
@@ -341,7 +338,7 @@ export const CartContainer = styled("div", {
 
 export const ItemContainer = styled("div", {
   display: "flex",
-  alignItems: "center",
+  alignItems: "flex-start",
   background: "$bege150",
   padding: "0.875rem",
   borderRadius: "12px",
@@ -362,17 +359,6 @@ export const ItemContainer = styled("div", {
     background: "linear-gradient(135deg, #f8f4ef, #f0e0ce)",
     padding: "4px",
     flexShrink: 0,
-
-    "@media (min-width: 480px)": {
-      width: "52px",
-      height: "52px",
-    },
-
-    "@sm": {
-      width: "56px !important",
-      height: "56px !important",
-      marginRight: "0.75rem",
-    },
   },
 
   strong: {
@@ -417,8 +403,9 @@ export const ButtonCart = styled("div", {
   alignItems: "center",
   gap: "0.5rem",
   marginTop: "0.5rem",
+  flexWrap: "nowrap",
 
-  button: {
+  "& > button": {
     background: "transparent",
     border: "1px solid rgba(107, 78, 47, 0.2)",
     padding: "0.25rem 0.625rem",
@@ -428,6 +415,7 @@ export const ButtonCart = styled("div", {
     fontWeight: 500,
     color: "$brown500",
     letterSpacing: "0.02em",
+    whiteSpace: "nowrap",
     transition: "all 0.2s ease",
 
     "&:hover": {
@@ -442,7 +430,6 @@ export const ButtonQuant = styled("div", {
   display: "flex",
   alignItems: "center",
   background: "linear-gradient(135deg, #f3e9dd, #f0e0ce)",
-
   borderRadius: "8px",
   padding: "0 2px",
   border: "1px solid rgba(107, 78, 47, 0.12)",
@@ -466,12 +453,11 @@ export const ButtonQuant = styled("div", {
     cursor: "pointer",
     width: "28px",
     height: "28px",
-
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-
     transition: "background 0.15s",
+    whiteSpace: "nowrap",
 
     "&:hover": {
       background: "rgba(107, 78, 47, 0.1)",
@@ -508,7 +494,6 @@ export const InfoConfirm = styled("div", {
     border: "none",
     borderRadius: "12px",
     background: "linear-gradient(135deg, #3b2f2f 0%, #5a3e2b 100%)",
-
     color: "$bege100",
     fontSize: "0.95rem",
     fontWeight: 700,

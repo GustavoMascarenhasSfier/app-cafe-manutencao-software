@@ -3,7 +3,7 @@ import { SearchOutlined } from "@ant-design/icons";
 import { ShoppingCart } from "phosphor-react";
 
 import capuccino from "../../assets/Cafes/Capuccino.svg";
-import { PageHeader, LogoIcon, LogoText, SearchContainer, SearchInput, SearchButton, CartContainer, CartLink, CartLabel} from "./styles";
+import { PageHeader, LogoIcon, LogoText, SearchWrapper, SearchContainer, SearchInput, SearchButton, CartContainer, CartLink, CartLabel } from "./styles";
 
 interface HeaderProps {
   busca?: string;
@@ -28,21 +28,22 @@ const Header = ({ busca, setBusca }: HeaderProps) => {
         </LogoText>
       </Link>
 
-      <SearchContainer>
-        <SearchInput
-          placeholder="Buscar cafés, blends, origens..."
-          value={busca}
-          onChange={(e) => setBusca?.(e.target.value)}
-        />
-        <SearchButton onClick={() => console.log(busca)}>
-          <SearchOutlined />
-        </SearchButton>
-      </SearchContainer>
+      <SearchWrapper>
+        <SearchContainer>
+          <SearchInput
+            placeholder="Buscar cafés, blends, origens..."
+            value={busca}
+            onChange={(e) => setBusca?.(e.target.value)}
+          />
+          <SearchButton onClick={() => console.log(busca)}>
+            <SearchOutlined />
+          </SearchButton>
+        </SearchContainer>
+      </SearchWrapper>
 
       <CartContainer>
         <CartLink as={Link} to="/checkout">
           <ShoppingCart size={22} />
-
           <CartLabel>Carrinho</CartLabel>
         </CartLink>
       </CartContainer>

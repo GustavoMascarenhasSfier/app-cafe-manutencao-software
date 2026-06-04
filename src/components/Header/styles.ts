@@ -3,7 +3,7 @@ import { styled } from "../../styles";
 export const PageHeader = styled("div", {
   display: "flex",
   alignItems: "center",
-  justifyContent: "flex-start",
+  justifyContent: "space-between",
   width: "100%",
   height: "89px",
   gap: "16px",
@@ -15,6 +15,7 @@ export const PageHeader = styled("div", {
   top: 0,
   zIndex: 999,
   fontFamily: "'DM Sans', sans-serif",
+  overflow: "visible",
 
   "@md": {
     padding: "14px 20px",
@@ -64,13 +65,36 @@ export const LogoText = styled("h1", {
   },
 });
 
+// Wrapper absoluto — se ancora no header inteiro, não no espaço entre elementos
+export const SearchWrapper = styled("div", {
+  position: "absolute",
+  left: "50%",
+  transform: "translateX(-50%)",
+  width: "620px",
+  zIndex: 1,
+  pointerEvents: "auto",
+
+  "@md": {
+    position: "static",
+    transform: "none",
+    order: 3,
+    flex: "1 1 100%",
+    width: "100%",
+  },
+
+  "@sm": {
+    position: "static",
+    transform: "none",
+    order: 3,
+    flex: "1 1 100%",
+    width: "100%",
+  },
+});
+
 export const SearchContainer = styled("div", {
   display: "flex",
   alignItems: "center",
-  flex: 1,
-  justifyContent: "center",
-  margin: "0 190px",
-  maxWidth: "620px",
+  width: "100%",
   background: "rgba(255, 255, 255, 0.06)",
   border: "0.5px solid $gold300",
   borderRadius: "100px",
@@ -79,24 +103,6 @@ export const SearchContainer = styled("div", {
 
   "&:focus-within": {
     borderColor: "$gold200",
-  },
-
-  "@lg": {
-    margin: "0 40px",
-  },
-
-  "@md": {
-    margin: "0",
-    order: 3,
-    flex: "1 1 100%",
-    width: "100%",
-  },
-
-  "@sm": {
-    margin: "0",
-    order: 3,
-    flex: "1 1 100%",
-    width: "100%",
   },
 });
 
@@ -134,13 +140,6 @@ export const SearchButton = styled("button", {
   "&:hover": {
     opacity: 0.85,
   },
-});
-
-export const SearchWrapper = styled("div", {
-  position: "relative",
-  flex: 1,
-  maxWidth: "620px",
-  margin: "0 auto",
 });
 
 export const SearchResults = styled("div", {
@@ -190,7 +189,7 @@ export const EmptySearch = styled("div", {
 
 export const CartContainer = styled("div", {
   background: "transparent",
-  marginLeft: "auto",
+  flexShrink: 0,
 
   "@md": {
     marginLeft: "auto",
